@@ -1,0 +1,12 @@
+{"question": "How does PatchCore reduce the size of its memory bank?", "source": "2106.08265", "keywords": ["coreset"]}
+{"question": "Which pretrained network supplies the patch features in PatchCore?", "source": "2106.08265", "keywords": ["wideresnet"]}
+{"question": "How should the rank of the low-rank update be chosen?", "source": "2106.09685", "keywords": ["optimal rank"]}
+{"question": "By how much does LoRA cut trainable parameters compared with full fine-tuning of GPT-3?", "source": "2106.09685", "keywords": ["10,000"]}
+{"question": "Which parts of the Transformer does LoRA adapt?", "source": "2106.09685", "keywords": ["attention weights"]}
+{"question": "What task is the Segment Anything model trained to solve?", "source": "2304.02643", "keywords": ["promptable"]}
+{"question": "What is the name of the mask dataset released with Segment Anything?", "source": "2304.02643", "keywords": ["sa-1b"]}
+{"question": "How does SAM 2 carry information from earlier video frames?", "source": "2408.00714", "keywords": ["memory"]}
+{"question": "How does PaDiM describe the distribution of normal patch embeddings?", "source": "2011.08785", "keywords": ["gaussian"]}
+{"question": "How does RAG combine a retriever with a generator?", "source": "2005.11401", "keywords": ["parametric"]}
+{"question": "What kind of negatives does DPR use to train its retriever?", "source": "2004.04906", "keywords": ["in-batch"]}
+{"question": "Which benchmark is used to evaluate PatchCore?", "source": "2106.08265", "keywords": ["mvtec"]}
