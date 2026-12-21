@@ -2,7 +2,7 @@
 
 A small RAG retrieval toolkit with evaluation built in. It ingests your PDFs, searches them four ways (BM25, dense embeddings, hybrid fusion, hybrid + cross-encoder reranker), and measures how well each method finds the right passage on your own documents.
 
-**Status:** ingestion, retrieval and evaluation work. Answer generation with citations and a demo app are planned (see Roadmap).
+**Status:** ingestion, retrieval, evaluation and cited answer generation work. A demo app is planned (see Roadmap).
 
 ## What it does
 
@@ -13,6 +13,7 @@ A small RAG retrieval toolkit with evaluation built in. It ingests your PDFs, se
    - `hybrid`: BM25 + dense merged with reciprocal rank fusion
    - `hybrid+rerank`: top-30 hybrid candidates re-scored by the `ms-marco-MiniLM-L-6-v2` cross-encoder
 3. **Evaluate** each mode on a labelled question set: hit@1/3/5 and MRR@10, plus a per-question rank table.
+4. **Answer** with an LLM using the top retrieved passages. Answers carry numbered citations to the source file and page, and the model is told to reply "I can't find this in the provided documents." when the sources don't cover the question. Backends: Gemini, Anthropic or a local Ollama model.
 
 ## Quick start
 
@@ -23,12 +24,28 @@ git clone https://github.com/arin-damle/ragevalkit.git
 cd ragevalkit
 python -m venv venv
 venv\Scripts\activate
-pip install pymupdf rank-bm25 sentence-transformers numpy tqdm
+pip install -r requirements.txt
 
 python scripts/download_demo_corpus.py     # 7 arXiv papers (not stored in this repo)
 python -m ragevalkit.ingest data/papers    # writes indexes/chunks.jsonl
 python scripts/try_search.py "How does PatchCore reduce the size of its memory bank?"
-python evaluate.py                         # prints the results table
+python evaluate.py                         # retrieval evaluation table
+```
+
+### Cited answers
+
+Pick a backend with environment variables (PowerShell shown; never commit keys):
+
+```powershell
+# Gemini (free-tier key from Google AI Studio works)
+$env:RAGEVALKIT_LLM = "gemini"
+$env:GEMINI_API_KEY = "<your key>"
+$env:RAGEVALKIT_MODEL = "model-id-1,model-id-2"   # tried in order if one is busy
+
+# or a local model: install Ollama, `ollama pull qwen2.5:3b`, then
+$env:RAGEVALKIT_LLM = "ollama"
+
+python -m ragevalkit.answer "How does PatchCore reduce the size of its memory bank?"
 ```
 
 ## How the evaluation works
@@ -66,12 +83,14 @@ The first version of the question set used keyword matching to decide relevance.
 - Chunks never cross page boundaries, so a sentence split across two pages is cut.
 - One small corpus of ML papers; results may not transfer to other document types.
 - Retrieval only. No answer generation or answer-quality evaluation yet.
+- Answer generation has not been evaluated yet: citations are not automatically verified, and the "refuse when unsure" behaviour has only been spot-checked.
 
 ## Roadmap
 
-- [ ] Grow the question set to ~40 hand-written questions plus a larger LLM-generated set
-- [ ] Cited answer generation that refuses when the sources don't cover the question
+- [x] Cited answer generation that refuses when the sources don't cover the question
 - [ ] Gradio demo
+- [ ] Answer-level checks: refusal rate on out-of-scope questions, citation validity
+- [ ] Grow the question set to ~40 hand-written questions plus a larger LLM-generated set
 - [ ] Per-category breakdown (keyword-like vs paraphrased vs negated questions)
 
 ## Data and licenses

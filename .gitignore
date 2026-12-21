@@ -226,3 +226,5 @@ data/
 indexes/
 venv/
 .venv/
+candidates.txt
+models.txt
