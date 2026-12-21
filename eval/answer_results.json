@@ -1,0 +1,357 @@
+{
+  "summary": {
+    "in_scope_total": 12,
+    "in_scope_false_refusals": 1,
+    "in_scope_answered_without_citation": 0,
+    "in_scope_answers_with_out_of_range_citation": 0,
+    "out_of_scope_total": 10,
+    "out_of_scope_correct_refusals": 10
+  },
+  "in_scope": [
+    {
+      "question": "How does PatchCore reduce the size of its memory bank?",
+      "reply": "PatchCore reduces the size of its memory bank through greedy coreset subsampling [3][4]. This process is used to reduce redundancy and inference time by selecting a subset of the memory bank that retains the nominal feature coverage [2][3][4]. Additionally, the memory bank size can be reduced by increasing the striding used during the extraction of patch-level features, although this may result in worse performance due to a decrease in resolution context [1].",
+      "refused": false,
+      "cited": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "bad_citations": [],
+      "sources": [
+        "patchcore_2106.08265.pdf p.7",
+        "patchcore_2106.08265.pdf p.4",
+        "patchcore_2106.08265.pdf p.5",
+        "patchcore_2106.08265.pdf p.4",
+        "patchcore_2106.08265.pdf p.2"
+      ]
+    },
+    {
+      "question": "Which pretrained network supplies the patch features in PatchCore?",
+      "reply": "PatchCore uses a network pretrained on ImageNet [2]. By default, it uses a WideResNet50 backbone [4].",
+      "refused": false,
+      "cited": [
+        2,
+        4
+      ],
+      "bad_citations": [],
+      "sources": [
+        "patchcore_2106.08265.pdf p.2",
+        "patchcore_2106.08265.pdf p.3",
+        "patchcore_2106.08265.pdf p.8",
+        "patchcore_2106.08265.pdf p.12",
+        "patchcore_2106.08265.pdf p.2"
+      ]
+    },
+    {
+      "question": "How should the rank of the low-rank update be chosen?",
+      "reply": "The provided documents do not specify a definitive method for choosing the rank $r$. However, they note the following:\n\n*   The optimal rank for GPT-3 175B and GPT-2 Medium is similar, typically falling between 4 and 16 depending on the metric used [3].\n*   The relationship between model size and the optimal rank for adaptation remains an open question [3].\n*   While LoRA can perform competitively with a very small rank, a small rank is not expected to work for every task or dataset; for example, if a downstream task is in a different language than the pre-training data, a higher rank (such as $r = d_{model}$) might be necessary [4].\n*   Increasing the rank $r$ does not necessarily cover a more meaningful subspace, which suggests that a low-rank adaptation matrix is often sufficient [4].",
+      "refused": false,
+      "cited": [
+        3,
+        4
+      ],
+      "bad_citations": [],
+      "sources": [
+        "lora_2106.09685.pdf p.9",
+        "lora_2106.09685.pdf p.9",
+        "lora_2106.09685.pdf p.24",
+        "lora_2106.09685.pdf p.10",
+        "lora_2106.09685.pdf p.4"
+      ]
+    },
+    {
+      "question": "By how much does LoRA cut trainable parameters compared with full fine-tuning of GPT-3?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "lora_2106.09685.pdf p.5",
+        "lora_2106.09685.pdf p.23",
+        "lora_2106.09685.pdf p.21",
+        "lora_2106.09685.pdf p.22",
+        "lora_2106.09685.pdf p.1"
+      ]
+    },
+    {
+      "question": "Which parts of the Transformer does LoRA adapt?",
+      "reply": "In the Transformer architecture, LoRA can be applied to any subset of weight matrices [2]. In the study of GPT-3 175B, the researchers limited their focus to adapting the attention weights (the four weight matrices in the self-attention module: $W_q, W_k, W_v, W_o$) while freezing the MLP modules [2]. The empirical investigation of adapting MLP layers, LayerNorm layers, and biases was left for future work [2].",
+      "refused": false,
+      "cited": [
+        2
+      ],
+      "bad_citations": [],
+      "sources": [
+        "lora_2106.09685.pdf p.9",
+        "lora_2106.09685.pdf p.5",
+        "lora_2106.09685.pdf p.8",
+        "lora_2106.09685.pdf p.21",
+        "lora_2106.09685.pdf p.2"
+      ]
+    },
+    {
+      "question": "In the original Segment Anything paper (SAM, not SAM 2), what task is the model trained to solve?",
+      "reply": "In the original Segment Anything paper, the model is trained to solve the promptable image segmentation task [3][5].",
+      "refused": false,
+      "cited": [
+        3,
+        5
+      ],
+      "bad_citations": [],
+      "sources": [
+        "sam2_2408.00714.pdf p.2",
+        "sam2_2408.00714.pdf p.1",
+        "sam2_2408.00714.pdf p.2",
+        "sam2_2408.00714.pdf p.10",
+        "sam_2304.02643.pdf p.1"
+      ]
+    },
+    {
+      "question": "What is the name of the mask dataset released with Segment Anything?",
+      "reply": "The name of the mask dataset released with Segment Anything is SA-1B [1][5].",
+      "refused": false,
+      "cited": [
+        1,
+        5
+      ],
+      "bad_citations": [],
+      "sources": [
+        "sam_2304.02643.pdf p.6",
+        "sam_2304.02643.pdf p.2",
+        "sam2_2408.00714.pdf p.1",
+        "sam_2304.02643.pdf p.20",
+        "sam_2304.02643.pdf p.3"
+      ]
+    },
+    {
+      "question": "How does SAM 2 carry information from earlier video frames?",
+      "reply": "SAM 2 carries information from earlier video frames using a memory attention module [1]. This module allows the model to store information about the target object and previous interactions, which it then uses to generate masklet predictions and correct them based on the stored memory context of the object from previously observed frames [1].",
+      "refused": false,
+      "cited": [
+        1
+      ],
+      "bad_citations": [],
+      "sources": [
+        "sam2_2408.00714.pdf p.1",
+        "sam2_2408.00714.pdf p.4",
+        "sam2_2408.00714.pdf p.16",
+        "sam2_2408.00714.pdf p.10",
+        "sam2_2408.00714.pdf p.4"
+      ]
+    },
+    {
+      "question": "How does PaDiM describe the distribution of normal patch embeddings?",
+      "reply": "PaDiM describes the normal class through a set of multivariate Gaussian distributions [1][2][5]. Specifically, for each patch position $(i, j)$ in the largest CNN feature map, the model learns the Gaussian parameters ($\\mu_{ij}, \\Sigma_{ij}$) from a set of training embedding vectors [4]. These distributions also model the correlations between different semantic levels of the pretrained CNN [1][2][5].",
+      "refused": false,
+      "cited": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "bad_citations": [],
+      "sources": [
+        "padim_2011.08785.pdf p.2",
+        "padim_2011.08785.pdf p.1",
+        "padim_2011.08785.pdf p.2",
+        "padim_2011.08785.pdf p.2",
+        "padim_2011.08785.pdf p.1"
+      ]
+    },
+    {
+      "question": "How does RAG combine a retriever with a generator?",
+      "reply": "RAG combines a pre-trained, parametric-memory generation model (a seq2seq transformer) with a non-parametric memory, which consists of a dense vector index of Wikipedia accessed via a pre-trained neural retriever [3]. The retriever (DPR) provides latent documents conditioned on the input, and the generator conditions on these documents along with the input to produce the output [3]. \n\nThese components are combined in a probabilistic model trained end-to-end [3]. The latent documents are marginalized using a top-K approximation, either on a per-output basis (RAG-Sequence), where the same document is used to predict the entire sequence, or on a per-token basis (RAG-Token), where different documents can be used to predict different tokens [2][3].",
+      "refused": false,
+      "cited": [
+        2,
+        3
+      ],
+      "bad_citations": [],
+      "sources": [
+        "rag_2005.11401.pdf p.3",
+        "rag_2005.11401.pdf p.3",
+        "rag_2005.11401.pdf p.2",
+        "rag_2005.11401.pdf p.2",
+        "rag_2005.11401.pdf p.19"
+      ]
+    },
+    {
+      "question": "What kind of negatives does DPR use to train its retriever?",
+      "reply": "DPR uses in-batch negative training [1][2]. Additionally, the model is trained using one additional BM25 negative passage per question [2][3].",
+      "refused": false,
+      "cited": [
+        1,
+        2,
+        3
+      ],
+      "bad_citations": [],
+      "sources": [
+        "dpr_2004.04906.pdf p.12",
+        "dpr_2004.04906.pdf p.5",
+        "dpr_2004.04906.pdf p.5",
+        "dpr_2004.04906.pdf p.9",
+        "dpr_2004.04906.pdf p.13"
+      ]
+    },
+    {
+      "question": "On which main industrial dataset does PatchCore report its headline accuracy?",
+      "reply": "PatchCore reports its headline accuracy on the MVTec AD industrial anomaly detection benchmark [2].",
+      "refused": false,
+      "cited": [
+        2
+      ],
+      "bad_citations": [],
+      "sources": [
+        "patchcore_2106.08265.pdf p.6",
+        "patchcore_2106.08265.pdf p.2",
+        "patchcore_2106.08265.pdf p.1",
+        "patchcore_2106.08265.pdf p.8",
+        "patchcore_2106.08265.pdf p.6"
+      ]
+    }
+  ],
+  "out_of_scope": [
+    {
+      "question": "Who won the 2018 FIFA World Cup?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "rag_2005.11401.pdf p.8",
+        "sam2_2408.00714.pdf p.26",
+        "rag_2005.11401.pdf p.13",
+        "patchcore_2106.08265.pdf p.16",
+        "rag_2005.11401.pdf p.8"
+      ]
+    },
+    {
+      "question": "What is the capital of Australia?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "dpr_2004.04906.pdf p.13",
+        "lora_2106.09685.pdf p.23",
+        "sam2_2408.00714.pdf p.31",
+        "patchcore_2106.08265.pdf p.15",
+        "rag_2005.11401.pdf p.7"
+      ]
+    },
+    {
+      "question": "How do I bake sourdough bread at home?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "padim_2011.08785.pdf p.5",
+        "lora_2106.09685.pdf p.23",
+        "patchcore_2106.08265.pdf p.15",
+        "lora_2106.09685.pdf p.11",
+        "sam_2304.02643.pdf p.29"
+      ]
+    },
+    {
+      "question": "Who wrote the novel Pride and Prejudice?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "rag_2005.11401.pdf p.7",
+        "sam_2304.02643.pdf p.12",
+        "rag_2005.11401.pdf p.6",
+        "sam2_2408.00714.pdf p.40",
+        "patchcore_2106.08265.pdf p.15"
+      ]
+    },
+    {
+      "question": "How many moons does Mars have?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "patchcore_2106.08265.pdf p.16",
+        "patchcore_2106.08265.pdf p.15",
+        "lora_2106.09685.pdf p.26",
+        "sam_2304.02643.pdf p.25",
+        "sam2_2408.00714.pdf p.31"
+      ]
+    },
+    {
+      "question": "What is the accuracy of PatchCore on the VisA dataset?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "patchcore_2106.08265.pdf p.6",
+        "patchcore_2106.08265.pdf p.6",
+        "patchcore_2106.08265.pdf p.12",
+        "patchcore_2106.08265.pdf p.8",
+        "patchcore_2106.08265.pdf p.2"
+      ]
+    },
+    {
+      "question": "How many parameters does GPT-4 have?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "lora_2106.09685.pdf p.1",
+        "lora_2106.09685.pdf p.20",
+        "lora_2106.09685.pdf p.1",
+        "lora_2106.09685.pdf p.9",
+        "lora_2106.09685.pdf p.5"
+      ]
+    },
+    {
+      "question": "How many parameters does the SAM 3 model have?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "lora_2106.09685.pdf p.8",
+        "sam_2304.02643.pdf p.21",
+        "sam2_2408.00714.pdf p.27",
+        "sam2_2408.00714.pdf p.28",
+        "sam2_2408.00714.pdf p.11"
+      ]
+    },
+    {
+      "question": "What recall does PatchCore achieve on the Natural Questions dataset?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "patchcore_2106.08265.pdf p.12",
+        "patchcore_2106.08265.pdf p.12",
+        "patchcore_2106.08265.pdf p.6",
+        "patchcore_2106.08265.pdf p.2",
+        "patchcore_2106.08265.pdf p.2"
+      ]
+    },
+    {
+      "question": "How fast does SAM 2 run on an RTX 4060 laptop GPU?",
+      "reply": "I can't find this in the provided documents.",
+      "refused": true,
+      "cited": [],
+      "bad_citations": [],
+      "sources": [
+        "sam2_2408.00714.pdf p.10",
+        "sam2_2408.00714.pdf p.32",
+        "sam2_2408.00714.pdf p.19",
+        "sam2_2408.00714.pdf p.24",
+        "sam2_2408.00714.pdf p.25"
+      ]
+    }
+  ]
+}
