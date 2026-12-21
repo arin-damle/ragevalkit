@@ -1,5 +1,7 @@
 # ragevalkit
 
+![ragevalkit demo](assets/ragdemo.png)
+
 A small RAG retrieval toolkit with evaluation built in. It ingests your PDFs, searches them four ways (BM25, dense embeddings, hybrid fusion, hybrid + cross-encoder reranker), and measures how well each method finds the right passage on your own documents.
 
 **Status:** ingestion, retrieval, evaluation and cited answer generation work. A demo app is planned (see Roadmap).
@@ -30,6 +32,7 @@ python scripts/download_demo_corpus.py     # 7 arXiv papers (not stored in this 
 python -m ragevalkit.ingest data/papers    # writes indexes/chunks.jsonl
 python scripts/try_search.py "How does PatchCore reduce the size of its memory bank?"
 python evaluate.py                         # retrieval evaluation table
+python app.py    # local demo: ask a question, see the cited answer and the retrieved passages
 ```
 
 ### Cited answers
@@ -88,7 +91,7 @@ The first version of the question set used keyword matching to decide relevance.
 ## Roadmap
 
 - [x] Cited answer generation that refuses when the sources don't cover the question
-- [ ] Gradio demo
+- [x] Gradio demo
 - [ ] Answer-level checks: refusal rate on out-of-scope questions, citation validity
 - [ ] Grow the question set to ~40 hand-written questions plus a larger LLM-generated set
 - [ ] Per-category breakdown (keyword-like vs paraphrased vs negated questions)
