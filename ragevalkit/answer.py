@@ -13,8 +13,12 @@ SYSTEM = (
 )
 
 
-def answer(question, retriever, chunks, k=5):
-    hits = retriever.search(question, mode="hybrid+rerank", k=k)
+def is_refusal(reply):
+    return "can't find this in the provided documents" in reply.replace("’", "'").lower()
+
+
+def answer(question, retriever, chunks, k=5, mode="hybrid+rerank"):
+    hits = retriever.search(question, mode=mode, k=k)
     sources = [chunks[i] for i, _ in hits]
     context = "\n\n".join(
         f"[{n}] ({c['source']}, page {c['page']})\n{c['text']}"
@@ -29,8 +33,7 @@ if __name__ == "__main__":
     chunks = load_chunks()
     reply, sources = answer(question, Retriever(chunks), chunks)
     print(reply)
-    refused = "can't find this in the provided documents" in reply.replace("’", "'").lower()
-    if not refused:
+    if not is_refusal(reply):
         print("\nSources:")
         for n, c in enumerate(sources, 1):
             print(f"[{n}] {c['source']} p.{c['page']}")
